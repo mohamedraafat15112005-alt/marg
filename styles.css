@@ -456,6 +456,13 @@ main { overflow-x: clip; }
 .footer-nav a { text-decoration: none; }
 .footer-nav a:hover { color: var(--dawn); }
 
+/* Instagram */
+.ig-link, .footer-social { display: inline-flex; align-items: center; gap: .5rem; }
+.ig-link svg, .footer-social svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.ig-link svg { color: var(--dawn); }
+.footer-social { text-decoration: none; color: var(--ivory); padding: .45rem .95rem; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass); transition: border-color .3s, color .3s, background-color .3s; }
+.footer-social:hover { color: var(--night); background: var(--dawn); border-color: var(--dawn); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .hscroll-track { flex-direction: column; align-items: stretch; height: auto; width: auto; gap: 1.5rem; padding-block: var(--section); }
