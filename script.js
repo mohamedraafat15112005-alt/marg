@@ -28,9 +28,10 @@
   addEventListener('scroll', () => onScroll(scrollY), { passive: true });
 
   /* ---------- Contact form ---------- */
-  // Requests go straight to MARG's Gmail through FormSubmit (free, no account).
-  const CONTACT_EMAIL = 'mohamedraafat15112005@gmail.com';
-  const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+  // Requests go straight to MARG's Gmail through Web3Forms.
+  // The access key only lets someone send messages to MARG's inbox, so it is safe in public code.
+  const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+  const WEB3FORMS_KEY = 'cd57a4ce-d76e-4da2-9b2f-a33cd4508df8';
   const form = $('#contact-form');
   const status = $('.form-status', form);
   const submitBtn = $('button[type="submit"]', form);
@@ -61,13 +62,14 @@
     if (d.get('_honey')) return; // filled in by a spam bot
     const company = String(d.get('company') || '').trim();
     const payload = {
-      _subject: `New ${d.get('type')} project from ${d.get('name')}${company ? ` (${company})` : ''}`,
-      _template: 'table',
-      _captcha: 'false',
+      access_key: WEB3FORMS_KEY,
+      subject: `New ${d.get('type')} project from ${d.get('name')}${company ? ` (${company})` : ''}`,
+      from_name: 'MARG website',
+      replyto: d.get('email'),
       'Project type': d.get('type'),
       name: d.get('name'),
       email: d.get('email'),
-      Company: company || '-',
+      company: company || '-',
       message: d.get('message'),
     };
     form.classList.add('is-sending');
